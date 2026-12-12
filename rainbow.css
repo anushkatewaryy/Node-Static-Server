@@ -1,0 +1,40 @@
+.rainbow-text {
+  text-align: center;
+  font-size: 3rem;
+  font-weight: bold;
+
+  /* 1. Create a wide rainbow gradient */
+  background: linear-gradient(
+    90deg,
+    #ff0000,
+    #ff7f00,
+    #ffff00,
+    #00ff00,
+    #0000ff,
+    #4b0082,
+    #9400d3,
+    #ff0000
+  );
+  background-size: 300% 100%;
+
+  /* 2. Clip the background inside the letters themselves */
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  /* 3. Animate the gradient position continuously */
+  animation: rainbow-flow 4s linear infinite;
+}
+
+@keyframes rainbow-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+body {
+    background-color: #1a1a1a;
+    color: #fff;
+}
