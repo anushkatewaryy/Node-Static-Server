@@ -4,8 +4,9 @@ const path = require('path');
 
 const port = 3000
 const server = http.createServer((req, res) => {
-    const filepath = path.join(__dirname, path.url === "/" ? "index.html" : "req.url")
-    const extName = String(path.extname(filename)).toLowerCase()
+    const cleanUrl = req.url === "/" ? "index.html" : req.url.replace(/^\/+/, "");
+    const filepath = path.join(__dirname, cleanUrl);
+    const extName = String(path.extname(filepath)).toLowerCase()
     const mimeTypes = {
   '.html': 'text/html',
   '.css': 'text/css',
@@ -13,6 +14,22 @@ const server = http.createServer((req, res) => {
   '.png': 'image/png'
 };
     const contentType = mimeTypes[extName] || 'application/octect-stream'
+
+
+    fs.readFile(filepath, (err, content) => {
+        if (err) {
+            if (err.code === "ENOENT") {
+                res.writeHead(
+                    404, {'Content-Type' : 'text/html'}
+                )
+                res.end("File Not Found Broooo")
+            }
+            
+        } else {
+            res.writeHead(200 , {'Content-Type' : contentType})
+            res.end(content,  'utf-8')
+        }
+    })
 })
 
 server.listen(port, () => {
